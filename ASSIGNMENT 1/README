@@ -1,0 +1,51 @@
+# CSA03 Data Structures - Assignment 1
+LOGESHWARAN R - 192511175
+
+## How to navigate
+- Assignment_1_Report.pdf : cover, all 12 tasks for Q1-Q7, with Output spaces
+- ../Assignment_1_Final_Report.pdf : complete report with execution-validation summary
+- ../C_Source_Originals.zip : backup of the original C source and header files
+- Assignment_1.code-workspace : open this workspace in VS Code for the WSL run tasks
+- Q*/Q*_complete.c        : whole question in one program
+- Q*/1_Implementation/    : separate file(s) for each task
+- Q*/2_Design_Analysis/   : Tasks 5-8 (theory, tables, diagrams)
+- Q*/3_Experiments/       : Tasks 9-12 (experiment programs)
+- Q*/Q*_Final_Report.pdf  : question-specific report saved in that question folder
+- *.txt                   : input files, kept next to the programs that read them
+
+## Folders
+| Folder | Task files | Input |
+|---|---|---|
+| Q1_Mess_Billing | Task1.c - Task4.c | mess.txt (line 11 is bad on purpose) |
+| Q2_Token_Queue | queue_spec.txt (1), queue.h + queue_array.c (2), queue_list.c (3), driver.c (4) | ops.txt |
+| Q3_Undo_Stack | stack.h (1), stack.c (2), main.c + bad.c (3), build.sh (4) | edits.txt |
+| Q4_Campus_Data | Task1.c - Task4.c | campus.txt |
+| Q5_Arrays | Task1.c - Task4.c | waiting.txt, seats.txt, grid.txt |
+| Q6_Recursion | Task1.c - Task4.c | none |
+| Q7_Performance | Task1.c - Task4.c | none |
+
+## How to run (run from inside the folder that has the file)
+    gcc -std=c99 -Wall -Wextra Q1_complete.c -o q1
+    ./q1
+Same pattern for any Task file.
+
+## Run in VS Code
+- Open `Assignment_1.code-workspace`.
+- Use **Terminal > Run Task** and choose **Run active C file (WSL GCC)** for a standalone `.c` file.
+- For linked implementations, choose a Q2 or Q3 task from the same menu.
+- Output appears in a dedicated integrated terminal and remains visible after the program exits.
+- The tasks use the installed WSL Ubuntu GCC toolchain.
+
+Q2 task files:
+    gcc driver.c queue_array.c -o queue
+    gcc -DUSE_LIST driver.c queue_list.c -o queue
+Q3 task files:
+    sh build.sh
+bad.c must give a compile error; that is the point of it.
+
+## Experiments (run inside 3_Experiments)
+    gcc -std=c99 -Wall -Wextra -I../1_Implementation Task9.c -o t && ./t
+- .sh files: sh Task9.sh (Linux, WSL or Git Bash)
+- Q2: sh run.sh runs Tasks 10-12 for both queues
+- Q3 Task12: stack_list.c replaces the array stack
+- Q7 Task10: paste the CSV into Excel to plot time against n
